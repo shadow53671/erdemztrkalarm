@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Alarm</title>
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<audio id="alarm-audio" loop>
+    <source src="funny-alarm-317531.mp3" type="audio/mp3"> 
+    Tarayıcınız ses etiketini desteklemiyor.
+</audio>
+
+<div class="container">
+    <div id="app-title">Shadow Alarm</div>
+    
+    <div id="alarm-setup">
+        <div id="alarm-status">Alarm Kurulacak</div>
+        
+        <label style="display: block; margin-top: 20px; margin-bottom: 10px; font-weight: bold;">Alarmın Çalacağı Süre (Geri Sayım):</label>
+        <div class="time-group">
+            <div>
+                <input type="number" id="alarm-hour" value="0" min="0" max="23">
+                <label>Saat</label>
+            </div>
+            <div>
+                <input type="number" id="alarm-minute" value="1" min="0" max="59">
+                <label>Dakika</label>
+            </div>
+            <div>
+                <input type="number" id="alarm-second" value="0" min="0" max="59">
+                <label>Saniye</label>
+            </div>
+        </div>
+
+        <label for="category" style="display: block; margin-top: 15px; font-weight: bold;">Görevin Alanını Seç:</label>
+        <select id="category">
+            <option value="matematik">Matematik (Rastgele İşlemler)</option>
+            <option value="spor">Spor (Fiziksel Simülasyon)</option>
+            <option value="yazilim">Yazılım (Kod Mantığı)</option>
+            <option value="genelkultur">Genel Kültür (Rastgele Bilgi)</option>
+            <option value="hafiza">Hafıza Oyunu (Metin Tekrarı)</option>
+            <option value="dil">Dil Bilgisi (Yabancı Kelime)</option>
+        </select>
+
+        <button class="btn-setup" onclick="setAlarm()">Alarmı Kur</button>
+        <p id="time-message" style="font-size: 0.9em; color: #7f8c8d; margin-top: 15px;"></p>
+    </div>
+
+    <div id="alarm-ringing">
+        <div style="color: #e74c3c; font-size: 30px; animation: blink 1s infinite;">ALARM ÇALIYOR!</div>
+        <div id="countdown"></div> 
+        
+        <div id="question"></div>
+        <input type="text" id="answer" placeholder="Cevabınızı buraya yazın">
+        
+        <div style="display: flex; justify-content: space-between;">
+            <button class="btn-solve" onclick="checkTask()">Görevi Çöz ve Kapat</button>
+            <button class="btn-snooze" id="snooze-button" onclick="snoozeAlarm()">Ertele (5 dk) | <span id="snooze-info"></span></button>
+        </div>
+        
+        <p id="message" style="color: #3498db; margin-top: 15px; font-weight: bold;"></p>
+    </div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
